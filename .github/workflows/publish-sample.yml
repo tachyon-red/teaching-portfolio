@@ -1,0 +1,26 @@
+name: Publish course sample
+on:
+  push:
+    paths:
+      - 'media/8.2/sha256.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify original MP4
+        run: |
+          cat media/8.2/part-* > 8.2.mp4
+          sha256sum --check media/8.2/sha256.txt
+      - name: Publish the verified video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view sample-8-2 >/dev/null 2>&1; then
+            gh release upload sample-8-2 8.2.mp4 --clobber
+          else
+            gh release create sample-8-2 8.2.mp4 --target "$GITHUB_SHA" --title '第 8.2 节 · 结果展示' --notes '完整试讲视频，时长 20 分 44 秒，1080p。'
+          fi
