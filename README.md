@@ -2,7 +2,7 @@
 
 **20 分 44 秒 · 1080p · 中文讲解**
 
-[下载完整试讲视频（MP4，189 MiB）](https://github.com/tachyon-red/teaching-portfolio/releases/download/sample-8-2/8.2.mp4)
+**[在线播放试讲](https://tachyon-red.github.io/teaching-portfolio/)**　·　[下载完整试讲视频（MP4，189 MiB）](https://github.com/tachyon-red/teaching-portfolio/releases/download/sample-8-2/8.2.mp4)
 
 这节课讲如何把生物信息学分析结果组织成论文图表。以下是三个可以直接跳看的讲解片段。
 
